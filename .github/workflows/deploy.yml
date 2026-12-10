@@ -42,13 +42,10 @@ jobs:
           # sudo stays: apt-get installs XeLaTeX
           egress-policy: "block"
           # Only the hosts the steps call: checkout, npm ci, the stats refresh
-          # (GitHub, StackExchange) and apt-get (the runner's three apt
-          # sources); harden-runner allows GitHub Actions' own (results, cache,
-          # artifacts, OIDC, codeload)
           allowed-endpoints: >
+            *.archive.ubuntu.com:80
             api.github.com:443
             api.stackexchange.com:443
-            azure.archive.ubuntu.com:80
             esm.ubuntu.com:443
             github.com:443
             packages.microsoft.com:443

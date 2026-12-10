@@ -174,7 +174,7 @@ rev = "33b50eb042bee26eac0ee96ad84aa9c1b4dccdd8"  # frozen: v4.5.0
 
 [[repos]]
 repo = "https://github.com/trufflesecurity/trufflehog"
-rev = "e76dff8a7e57d6df0c60ad8cbf5d5cba505a8fc9" # frozen: v3.99.2
+rev = "d232362a64a09a9e7d58267b8f5acef00ae90e23" # frozen: v3.100.0
 
   [[repos.hooks]]
   id = "trufflehog"
@@ -185,7 +185,7 @@ rev = "e76dff8a7e57d6df0c60ad8cbf5d5cba505a8fc9" # frozen: v3.99.2
 
 [[repos]]
 repo = "https://github.com/semgrep/pre-commit"
-rev = "14ad2383dd6f19216cc78ba8ea1d4f607fc29df1" # frozen: v1.185.0
+rev = "392c6e8242fa43729e02e48d4177222e48a8eca9" # frozen: v1.188.0
 
   [[repos.hooks]]
   id = "semgrep"
@@ -320,7 +320,7 @@ rev = "57b21406f092110c18776e39b0bda50d37c945c8"  # frozen: v2.4.3
 
 [[repos]]
 repo = "https://github.com/errata-ai/vale"
-rev = "4ce91ef208b37f9ac2894766e8cd7b33ffe3baed" # frozen: v3.27.0
+rev = "74aa23a8b7d131b08b423685fe4100127b5c6c6d" # frozen: v3.29.0
 
   [[repos.hooks]]
   id = "vale"
@@ -363,7 +363,7 @@ rev = "82912cdaea4fb830f751504486a7879c70526547"  # frozen: 1.0.0
 
 [[repos]]
 repo = "https://github.com/jackdewinter/pymarkdown"
-rev = "25eba0fb2eb4bd1d59dc69a59cb9976d821106e7"  # frozen: v0.9.41
+rev = "4b13b0235c9921966e8093b46948041075c80460"  # frozen: v0.9.42
 
   # Configured in .pymarkdown.yaml, runs after mdformat
   [[repos.hooks]]
@@ -508,7 +508,7 @@ rev = "914e7df21a07ef503a81201c76d2b11c789d3fca" # frozen: v1.7.12
 
 [[repos]]
 repo = "https://github.com/zizmorcore/zizmor-pre-commit"
-rev = "06a39750ec31860bb44f2acf67182c40016cd1e7"  # frozen: v1.32.0
+rev = "c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8"  # frozen: v1.33.1
 
   [[repos.hooks]]
   id = "zizmor"
@@ -520,7 +520,7 @@ rev = "06a39750ec31860bb44f2acf67182c40016cd1e7"  # frozen: v1.32.0
 
 [[repos]]
 repo = "https://github.com/python-jsonschema/check-jsonschema"
-rev = "a76b92851fc9eede9f9bc4073eb55202f34eb0df"  # frozen: 0.39.0
+rev = "5cd68003238a7d47422b94d96a5fa492667cc92c"  # frozen: 0.40.0
 
   [[repos.hooks]]
   id = "check-github-workflows"
