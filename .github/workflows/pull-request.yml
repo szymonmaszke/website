@@ -25,7 +25,45 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Dependabot capitalises multi-ecosystem group titles (fix: Bump the ...) and
+  # has no setting to lowercase them. Renamed before the check below, as edits
+  # made with GITHUB_TOKEN do not start a new run
+  dependabot-title:
+    if: "${{ github.event.pull_request.user.login == 'dependabot[bot]' }}"
+    timeout-minutes: 10
+    name: "Dependabot Title"
+    permissions:
+      pull-requests: "write" # Needed to rename the pull request
+    runs-on: "ubuntu-latest"
+    steps:
+      - name: "Harden Runner"
+        uses: "step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a" # v2.22.4
+        with:
+          disable-sudo-and-containers: true
+          egress-policy: "block"
+          # Only the host the step calls (gh api); harden-runner allows
+          # GitHub Actions' own (results, cache, artifacts, OIDC, codeload)
+          allowed-endpoints: >
+            api.github.com:443
+      - name: "Lowercase title"
+        env:
+          GH_TOKEN: "${{ github.token }}"
+          NUMBER: "${{ github.event.pull_request.number }}"
+          TITLE: "${{ github.event.pull_request.title }}"
+        # enq: shell indentation is more readable
+        # yamllint disable rule:indentation
+        run: |
+          if [[ "${TITLE}" == "fix: Bump "* ]]; then
+            gh api --silent --method PATCH \
+              "repos/${GITHUB_REPOSITORY}/pulls/${NUMBER}" \
+              -f "title=${TITLE/#fix: Bump /fix: bump }"
+          fi
+        # yamllint enable rule:indentation
+
   pull-request:
+    needs: "dependabot-title"
+    # Also runs when the rename is skipped (not Dependabot) or fails
+    if: "${{ !cancelled() }}"
     timeout-minutes: 10
     name: "Pull Request"
     permissions:
